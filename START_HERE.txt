@@ -1,0 +1,33 @@
+COMPANY ONE-PAGER - START HERE
+==============================
+
+You do NOT need to know anything about coding, cmd or terminals.
+
+FIRST TIME (about 10 minutes, needs internet)
+1. Right-click the ZIP file and choose "Extract All..." then click Extract.
+   (Do not run things from inside the ZIP - extract it first.)
+2. Open the extracted folder.
+3. Double-click  START_WINDOWS.bat
+   - If Windows says "Windows protected your PC": click "More info", then "Run anyway".
+   - A black window opens and installs what it needs. If Windows asks permission, click Yes.
+   - Wait. The first time it downloads a lot. Do not close the black window.
+   - If it says Python was installed and asks you to close the window, close it and double-click
+     START_WINDOWS.bat one more time.
+4. Your web browser opens by itself with the tool. (If not, type  localhost:8501  in the address bar.)
+
+EVERY TIME AFTER THAT
+- Double-click the "Company One-Pager" shortcut that appeared on your Desktop
+  (or START_WINDOWS.bat in the folder). It opens in a few seconds.
+
+USING IT
+1. Type company names (one per line) or upload a list. To add the person you are meeting:  Company | Person Name
+2. Click Generate and wait a few minutes per company.
+3. Read the result on screen. Red "Not found" means nothing was found - use the small "search" link on the right.
+4. Download the Word one-pager or the Excel summary with the buttons.
+
+TO STOP: close the black window.
+
+IF SOMETHING GOES WRONG
+- Nothing opens in the browser: wait one minute, then type  localhost:8501  in the address bar.
+- Black window shows red text: take a photo/screenshot of it and send it to the person who gave you the tool.
+- Updating: ask for the newest ZIP and extract it into a NEW folder. Your old folder can be deleted.
