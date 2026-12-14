@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .env
 .shortcut_done
+.venv/
+setup_log.txt

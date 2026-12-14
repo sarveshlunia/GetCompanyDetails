@@ -13,12 +13,30 @@ call :findpy
 if not defined PY goto :installpy
 
 :havepy
-"%PY%" -c "import streamlit,yfinance,ddgs,docx,bs4,pypdf,openpyxl,pandas" >nul 2>nul
+for /f "delims=" %%V in ('"%PY%" --version 2^>^&1') do echo Using %%V
+set "VENV=%~dp0.venv"
+set "VPY=%VENV%\Scripts\python.exe"
+
+rem A .venv copied from another computer does not work here - rebuild it.
+if exist "%VPY%" (
+  "%VPY%" -c "import sys" >nul 2>nul
+  if errorlevel 1 rmdir /s /q "%VENV%"
+)
+if not exist "%VPY%" (
+  echo Creating the tool's private workspace...
+  "%PY%" -m venv "%VENV%"
+  if errorlevel 1 goto :venvfail
+)
+
+"%VPY%" check_install.py >nul 2>nul
 if errorlevel 1 (
   echo First-time setup: downloading the tool's components.
   echo This takes about 3 to 10 minutes. Please wait and do not close this window...
   echo.
-  "%PY%" -m pip install --disable-pip-version-check -r requirements.txt
+  "%VPY%" -m pip install --upgrade pip --disable-pip-version-check >"%~dp0setup_log.txt" 2>&1
+  "%VPY%" -m pip install --disable-pip-version-check -r requirements.txt >>"%~dp0setup_log.txt" 2>&1
+  if errorlevel 1 goto :pipfail
+  "%VPY%" check_install.py
   if errorlevel 1 goto :pipfail
 )
 
@@ -39,9 +57,9 @@ echo.
 echo Starting. Your web browser will open in a few seconds.
 echo To stop the tool, close this window.
 echo.
-"%PY%" -m streamlit run app.py --browser.gatherUsageStats false
+"%VPY%" -m streamlit run app.py --browser.gatherUsageStats false
 echo.
-echo The tool has stopped. If you did not close it yourself, copy the text above and send it to the developer.
+echo The tool has stopped. If you did not close it yourself, take a photo of the text above and send it to the developer.
 pause
 exit /b 0
 
@@ -82,9 +100,18 @@ start https://www.python.org/downloads/
 pause
 exit /b 1
 
+:venvfail
+echo.
+echo Could not create the tool's workspace. Please install Python 3.12 from python.org and try again.
+pause
+exit /b 1
+
 :pipfail
 echo.
-echo Setup could not finish. Please check that the internet is working, then double-click START_WINDOWS.bat again.
-echo If it keeps failing, copy the text above and send it to the developer.
+echo ---- SETUP DID NOT FINISH. What went wrong (last lines): ----
+powershell -NoProfile -Command "Get-Content '%~dp0setup_log.txt' -Tail 20" 2>nul
+echo ---------------------------------------------------------------
+echo Check that the internet is working, then double-click START_WINDOWS.bat again.
+echo If it keeps failing, send the file setup_log.txt (in this folder) to the developer.
 pause
 exit /b 1

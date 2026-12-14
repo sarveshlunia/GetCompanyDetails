@@ -29,5 +29,7 @@ TO STOP: close the black window.
 
 IF SOMETHING GOES WRONG
 - Nothing opens in the browser: wait one minute, then type  localhost:8501  in the address bar.
+- It says something is 'not found' or 'missing': double-click START_WINDOWS.bat again - it repairs itself.
+  If it still fails, send the file  setup_log.txt  (in the same folder) to the person who gave you the tool.
 - Black window shows red text: take a photo/screenshot of it and send it to the person who gave you the tool.
 - Updating: ask for the newest ZIP and extract it into a NEW folder. Your old folder can be deleted.
