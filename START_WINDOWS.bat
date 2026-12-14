@@ -14,10 +14,12 @@ if not defined PY goto :installpy
 
 :havepy
 for /f "delims=" %%V in ('"%PY%" --version 2^>^&1') do echo Using %%V
-set "VENV=%~dp0.venv"
+rem Short folder on purpose: Windows cannot handle file paths longer than 260 characters.
+set "VENV=%LocalAppData%\OnePager\v"
+if not exist "%LocalAppData%\OnePager" mkdir "%LocalAppData%\OnePager" >nul 2>nul
 set "VPY=%VENV%\Scripts\python.exe"
 
-rem A .venv copied from another computer does not work here - rebuild it.
+rem A broken or copied workspace is thrown away and rebuilt.
 if exist "%VPY%" (
   "%VPY%" -c "import sys" >nul 2>nul
   if errorlevel 1 rmdir /s /q "%VENV%"
@@ -35,7 +37,14 @@ if errorlevel 1 (
   echo.
   "%VPY%" -m pip install --upgrade pip --disable-pip-version-check >"%~dp0setup_log.txt" 2>&1
   "%VPY%" -m pip install --disable-pip-version-check -r requirements.txt >>"%~dp0setup_log.txt" 2>&1
-  if errorlevel 1 goto :pipfail
+  if errorlevel 1 (
+    echo.
+    echo Setup hit a problem - cleaning up and trying once more...
+    rmdir /s /q "%VENV%" >nul 2>nul
+    "%PY%" -m venv "%VENV%"
+    "%VPY%" -m pip install --disable-pip-version-check -r requirements.txt >>"%~dp0setup_log.txt" 2>&1
+    if errorlevel 1 goto :pipfail
+  )
   "%VPY%" check_install.py
   if errorlevel 1 goto :pipfail
 )
